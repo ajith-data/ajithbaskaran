@@ -109,7 +109,7 @@ footer{border-top:1px solid var(--line);padding:32px 0;color:var(--mut);font-siz
 <div id="prog"></div>
 <div id="menu"><a href="#top">Home</a><a href="#about">About</a><a href="#tools">Stack</a><a href="#journey">Journey</a><a href="#work">Projects</a><a href="#demo">SQL Demo</a><a href="#skills">Skills</a><a href="#certs">Certificates</a><a href="#contact">Contact</a></div>
 <nav id="dock">
- <a href="#top" class="logo" data-tip="Home" title="Home">AB</a>
+
  <button class="ib" id="burger" data-tip="Sections" aria-label="Sections">☰</button>
  <span class="sep"></span>
  <a class="ib" id="n-mail" data-tip="Email" aria-label="Email"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2zm-2 0l-8 5l-8-5zm0 12H4V8l8 5l8-5z"/></svg></a>
@@ -140,11 +140,11 @@ footer{border-top:1px solid var(--line);padding:32px 0;color:var(--mut);font-siz
   <p>I am passionate about learning new technologies and building projects that solve real-world business problems, from inventory and sales to customer churn and campaign testing.</p>
   <div class="facts"><div><b>B.E. CSE</b>Thanthai Periyar Govt. Institute of Technology, Vellore</div><div><b>Data Analyst Intern</b>Strydo Technologies, July 2025</div></div>
  </div></div></div></section>
-<section class="alt" id="tools"><div class="wrap"><span class="eyebrow">My stack</span><h2>Tools I <em>work with</em>.</h2><p class="sub">Scroll the page and watch the tools drift left, right, up and down. Logos load online.</p></div>
+<section class="alt" id="tools"><div class="wrap"><span class="eyebrow">My stack</span><h2>Tools I <em>work with</em>.</h2></div>
  <div class="stack" id="stack"></div></section>
 
 
-<section id="journey"><div class="wrap"><span class="eyebrow">My journey</span><h2>From engineering to <em>analytics</em>.</h2><p class="sub">How I got here, year by year.</p><div class="tl" id="tl"></div></div></section>
+<section id="journey"><div class="wrap"><span class="eyebrow">My journey</span><h2>From engineering to <em>analytics</em>.</h2><p class="sub"></p><div class="tl" id="tl"></div></div></section>
 
 <section class="alt" id="intern"><div class="wrap"><span class="eyebrow">Experience</span><h2>Data Analyst <em>Internship</em>.</h2><p class="sub">Strydo Technologies · July 2025</p><div class="cards" id="intern-cards"></div></div></section>
 
@@ -161,7 +161,7 @@ footer{border-top:1px solid var(--line);padding:32px 0;color:var(--mut);font-siz
 
 <section id="contact"><div class="wrap"><span class="eyebrow">Contact</span><h2>Let's make data <em>work</em> for you.</h2><p class="sub">Send a message and it opens in your mail app.</p>
  <form id="form"><input name="n" placeholder="Your name" required><input name="e" type="email" placeholder="Your email" required><textarea name="m" rows="5" placeholder="How can I help?" required></textarea><button class="btn p" type="submit">Send message</button></form></div></section>
-<footer>© <span id="yr"></span> Ajith Baskaran. All rights reserved</footer>
+<footer>© <span id="yr"></span> Ajith Baskaran. All rights reserved.</footer>
 
 <div id="lb"><button class="lbx" id="lbx" aria-label="Close">×</button><button class="lbn" id="lbp" aria-label="Previous">‹</button><div class="lbc" id="lbc"><img id="lbi" alt=""><p id="lbt"></p></div><button class="lbn" id="lbnx" aria-label="Next">›</button></div>
 
@@ -190,7 +190,7 @@ const ME={
  CATS:["All","Power BI","SQL","Python","Machine Learning"],
  // r = GitHub repo name under github.com/ajith-data
  PROJECTS:[
-  {t:"Olist E-commerce Data Analysis",img:"images/olist_dashboard.PNG",c:["SQL","Power BI"],d:"Sales, customers, products, sellers, delivery and review analysis across multiple raw CSV datasets. Investigates questions such as an 8% overnight GMV drop: real business performance or a data issue?",tags:["SQL","Power BI","DAX","Data Cleaning"],k:[["7","Dashboard pages"],["8%","GMV drop investigated"]]},
+  {t:"Olist E-commerce Data Analysis",img:"images/olist_dashboard.PNG",c:["SQL","Power BI"],d:"Sales, customers, products, sellers, delivery and review analysis across multiple raw CSV datasets. Investigates questions such as an 8% overnight GMV drop: real business performance or a data issue?",tags:["SQL","Power BI","DAX","Data Cleaning"],k:[["3","Dashboard pages"],["8%","GMV drop investigated"]]},
   {t:"Telco Customer Churn Analysis",img:"images/dashboard_1.PNG",c:["Python","SQL","Machine Learning"],d:"Exploratory analysis and a classification model to identify customers likely to leave, supporting targeted retention campaigns.",tags:["Python","SQL","EDA","Machine Learning"],k:[["7,043","Records"],["0.8428","ROC-AUC"]],r:"Telco_Churn_Analysis"},
   {t:"Grocery Inventory Management",img:"images/Overview.png",c:["Power BI"],d:"Four-page dashboard for stock monitoring, reorder-level analysis and inactive-product tracking.",tags:["Power BI","DAX","Data Cleaning","Inventory Analytics"],k:[["455","Products"],["46%","Below reorder level"],["33%","Inactive 181+ days"]],r:"Grocery-Inventory-Management-PowerBI"},
   {t:"Uber Ride Data Analysis",img:"images/Uber_Dashboard.png",c:["Python"],d:"Trip purposes, distances and time-based patterns across 6,000+ rides, including treatment of 653 missing purpose values.",tags:["Python","Pandas","EDA","Data Visualisation"],k:[["6,000+","Rides"],["653","Nulls handled"]],r:"Uber-Ride-Data-Analysis"},

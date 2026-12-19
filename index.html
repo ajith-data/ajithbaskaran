@@ -8,9 +8,10 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📊</text></svg>">
 <style>
 :root{color-scheme:light;--card:#fff;--dock:rgba(255,255,255,.94);--okbg:#f0fdf4;--ok:#047857;--bg:#fff;--soft:#f6f8fc;--line:#e5e9f2;--tx:#0f172a;--mut:#5b6478;--ac:#4f46e5;--ac2:#0ea5a4;--r:18px;--sh:0 10px 30px rgba(15,23,42,.07)}
-html[data-theme=dark]{color-scheme:dark;--ac:#7c83ff;--ac2:#2dd4bf;--bg:#0b0f19;--soft:#111827;--card:#151c2c;--line:#263044;--tx:#e8edf7;--mut:#9aa6bd;--dock:rgba(21,28,44,.94);--okbg:#0f2a1f;--ok:#34d399;--sh:0 10px 30px rgba(0,0,0,.45)}
-html[data-theme=dark] .tool img,html[data-theme=dark] .sc .lg img{background:#fff}
-html[data-theme=dark] .tool img{padding:7px;border-radius:12px}
+html[data-theme=dark]{color-scheme:dark;--ac:#7c83ff;--ac2:#2dd4bf;--bg:#000;--soft:#0d0d0d;--card:#141414;--line:#2a2a2a;--tx:#f4f4f5;--mut:#a1a1aa;--dock:rgba(20,20,20,.94);--okbg:#0a1f14;--ok:#34d399;--sh:0 10px 30px rgba(0,0,0,.45)}
+html[data-theme=dark] .sc .lg img{background:#fff}
+html[data-theme=dark] section.alt{background:var(--bg)}
+html[data-theme=dark] .hero{background:radial-gradient(900px 400px at 85% 0,color-mix(in srgb,var(--ac) 7%,var(--bg)) 0,transparent 60%),radial-gradient(700px 360px at 0 20%,color-mix(in srgb,var(--ac2) 5%,var(--bg)) 0,transparent 55%)}
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:20px}
 body{background:var(--bg);color:var(--tx);font:16px/1.65 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden;transition:background .3s}
 a{color:inherit;text-decoration:none}.wrap{max-width:1140px;margin:auto;padding:0 22px}
@@ -46,7 +47,7 @@ h1{font-size:clamp(2.5rem,6.5vw,4.6rem);line-height:1.03;letter-spacing:-.045em;
 .photo{width:100%;max-width:350px;aspect-ratio:4/5;margin:auto;border-radius:28px;border:1px solid var(--line);background:linear-gradient(160deg,color-mix(in srgb,var(--ac) 12%,var(--bg)),color-mix(in srgb,var(--ac2) 12%,var(--bg)));overflow:hidden;display:grid;place-items:center;position:relative;box-shadow:var(--sh)}
 .photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.photo span{font-size:5rem;font-weight:800;color:var(--ac)}
 /* about */
-.about{display:grid;grid-template-columns:.7fr 1.3fr;gap:40px;align-items:start}@media(max-width:800px){.about{grid-template-columns:1fr}}
+.about{display:grid;grid-template-columns:1fr;gap:18px;max-width:820px}.about h2{margin-bottom:0}
 .about p{color:var(--mut);font-size:1.08rem;margin-bottom:14px}.about p b{color:var(--tx)}
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}.facts div{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:.85rem;color:var(--mut)}.facts b{display:block;color:var(--tx);font-size:1rem}
 /* code window */
@@ -54,10 +55,6 @@ h1{font-size:clamp(2.5rem,6.5vw,4.6rem);line-height:1.03;letter-spacing:-.045em;
 .bar{display:flex;gap:7px;align-items:center;padding:11px 16px;background:var(--soft);border-bottom:1px solid var(--line);color:var(--mut);font-size:.78rem}.bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840}.bar span{margin-left:10px}
 .win pre{padding:18px 20px;white-space:pre-wrap;min-height:128px;color:var(--tx)}.k{color:#7c3aed;font-weight:700}.cur:after{content:"▍";animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
 .out{border-top:1px solid var(--line);padding:13px 20px;color:var(--ok);font-weight:600;opacity:0;transition:.6s;background:var(--okbg)}.out.show{opacity:1}
-/* scroll-moving stack */
-.stack{overflow:hidden;padding:26px 0 34px}.srow{display:flex;gap:18px;justify-content:center;margin:16px 0;will-change:transform}
-.tool{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:132px;height:122px;flex:none;background:var(--card);border:1px solid var(--line);border-radius:20px;font-weight:600;font-size:.84rem;box-shadow:0 4px 14px rgba(15,23,42,.05);transition:border-color .25s,box-shadow .25s;will-change:transform}
-.tool:hover{border-color:var(--ac);box-shadow:0 14px 30px rgba(15,23,42,.14)}.tool img{width:50px;height:50px;object-fit:contain}
 /* cards */
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;transition:.3s;box-shadow:0 2px 10px rgba(15,23,42,.03)}
@@ -75,7 +72,7 @@ h1{font-size:clamp(2.5rem,6.5vw,4.6rem);line-height:1.03;letter-spacing:-.045em;
 .shot img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s}.shot:hover img{transform:scale(1.07)}
 .shot .zoom{position:absolute;right:10px;bottom:10px;background:rgba(15,23,42,.82);color:#fff;font-size:.72rem;padding:4px 11px;border-radius:99px;opacity:0;transition:.2s}.shot:hover .zoom{opacity:1}
 .shot.empty{cursor:default;display:grid;place-items:center;text-align:center;padding:14px;color:var(--mut);font-size:.78rem}.shot.empty code{display:block;margin-top:4px;color:var(--ac);font-weight:700}
-#lb{position:fixed;inset:0;background:rgba(2,6,23,.9);display:none;z-index:300;align-items:center;justify-content:center;gap:12px;padding:20px}#lb.show{display:flex}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;z-index:300;align-items:center;justify-content:center;gap:12px;padding:20px}#lb.show{display:flex}
 .lbc{max-width:92vw;max-height:90vh;overflow:auto;text-align:center}.lbc img{max-width:86vw;max-height:78vh;border-radius:12px;cursor:zoom-in;background:#fff;transition:.2s}.lbc.z img{max-width:none;max-height:none;width:170%;cursor:zoom-out}.lbc p{color:#fff;margin-top:10px;font-weight:600}
 .lbn,.lbx{background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:50%;width:46px;height:46px;font-size:1.6rem;cursor:pointer;flex:none}.lbn:hover,.lbx:hover{background:rgba(255,255,255,.3)}.lbx{position:absolute;top:16px;right:16px}
 @media(max-width:600px){.lbn{position:absolute;bottom:18px}#lbp{left:18px}#lbnx{right:18px}}
@@ -85,21 +82,11 @@ h1{font-size:clamp(2.5rem,6.5vw,4.6rem);line-height:1.03;letter-spacing:-.045em;
 /* workflow */
 .flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;counter-reset:s}.flow div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;counter-increment:s}
 .flow div:before{content:counter(s,decimal-leading-zero);display:block;color:var(--ac);font:800 1.4rem ui-monospace,monospace}.flow b{display:block}.flow span{color:var(--mut);font-size:.85rem}
-/* arena */
-.arena{display:grid;grid-template-columns:270px 1fr;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--card);box-shadow:var(--sh)}@media(max-width:800px){.arena{grid-template-columns:1fr}}
-.qs{border-right:1px solid var(--line);padding:14px;background:var(--soft)}.qs button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--mut);padding:12px;border-radius:10px;cursor:pointer;font-size:.9rem;font-weight:600}.qs button.on,.qs button:hover{background:var(--card);color:var(--ac);box-shadow:0 2px 8px rgba(15,23,42,.06)}
-.ed{padding:22px}.ed pre{background:#0f172a;color:#e2e8f0;padding:16px;border-radius:12px;font:.84rem/1.7 ui-monospace,monospace;white-space:pre-wrap;margin-bottom:14px}
-.row{display:grid;grid-template-columns:120px 1fr 90px;gap:12px;align-items:center;margin:8px 0;font-size:.88rem}.bg{height:12px;border-radius:99px;background:var(--soft);overflow:hidden}.bg i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width 1s}
-.note{color:var(--mut);font-size:.8rem;margin-top:12px}
 /* certs: whole card is the link */
 .certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
 .cert{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;gap:14px;align-items:center;cursor:pointer;transition:.25s}
 .cert:hover{transform:translateY(-4px);border-color:var(--ac);box-shadow:var(--sh)}.cert b{width:42px;height:42px;border-radius:12px;background:color-mix(in srgb,var(--ac) 12%,var(--bg));color:var(--ac);display:grid;place-items:center;flex:none}.cert small{color:var(--mut);display:block}.cert:after{content:"↗";margin-left:auto;color:var(--mut)}
-/* contact + modal */
-form{display:grid;gap:14px;max-width:560px}input,textarea{background:var(--card);border:1px solid var(--line);color:var(--tx);padding:14px 16px;border-radius:12px;font:inherit}input:focus,textarea:focus{outline:2px solid var(--ac);border-color:transparent}
-#modal{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;place-items:center;z-index:200;padding:20px}#modal.show{display:grid}
-.letter{background:var(--card)df7;border:1px solid #eadfc2;max-width:520px;padding:40px;border-radius:8px;font-family:Georgia,serif;position:relative;animation:pop .4s;box-shadow:0 30px 80px rgba(0,0,0,.3)}@keyframes pop{from{transform:scale(.85) rotate(-3deg);opacity:0}}
-.letter h4{font-size:1.4rem;margin:6px 0 12px}.letter .btn{margin-top:18px}.letter .x{position:absolute;right:14px;top:10px;border:0;background:none;font-size:1.5rem;cursor:pointer}
+.more{text-align:center;margin-top:28px}
 footer{border-top:1px solid var(--line);padding:32px 0;color:var(--mut);font-size:.9rem;text-align:center}
 .rv{opacity:0;transform:translateY(34px);transition:.9s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
@@ -107,7 +94,7 @@ footer{border-top:1px solid var(--line);padding:32px 0;color:var(--mut);font-siz
 </head>
 <body>
 <div id="prog"></div>
-<div id="menu"><a href="#top">Home</a><a href="#about">About</a><a href="#tools">Stack</a><a href="#journey">Journey</a><a href="#work">Projects</a><a href="#demo">SQL Demo</a><a href="#skills">Skills</a><a href="#certs">Certificates</a><a href="#contact">Contact</a></div>
+<div id="menu"><a href="#top">Home</a><a href="#about">About</a><a href="#journey">Journey</a><a href="#work">Projects</a><a href="#skills">Skills</a><a href="#certs">Certificates</a></div>
 <nav id="dock">
 
  <button class="ib" id="burger" data-tip="Sections" aria-label="Sections">☰</button>
@@ -124,43 +111,35 @@ footer{border-top:1px solid var(--line);padding:32px 0;color:var(--mut);font-siz
   <div>
    <span class="eyebrow">Data Analyst</span>
    <h1>Hi, I'm <em>Ajith</em></h1>
-   <p class="tag">I turn raw data into clear business decisions, using SQL, Python, Excel and Power BI to build dashboards and insights that teams can act on.</p>
+   <p class="tag">I turn raw data into simple, useful answers. I use SQL, Python, Excel and Power BI to build dashboards that help teams make better decisions.</p>
    <div class="cta"><a class="btn p" href="#work">View projects →</a><a class="btn" href="https://drive.google.com/file/d/15t6PM7V1iBTUyADeuG0NYOai1dFUQ2oX/view?usp=sharing" download>Resume ⬇</a></div>
   </div>
   <!-- the ONLY place a profile image appears on this website -->
   <div class="photo"><span>AB</span><img src="images/Ajith_New_Photo.png" alt="Ajith Baskaran" onerror="this.remove()"></div>
  </div>
- <div class="win rv"><div class="bar"><i></i><i></i><i></i><span>inventory_analysis.sql</span></div><pre id="code" class="cur"></pre><div class="out" id="outp">✓ 455 products scanned · 46% are below reorder level · 33% inactive for 181+ days</div></div>
+ <div class="win rv"><div class="bar"><i></i><i></i><i></i><span>inventory_analysis.sql</span></div><pre id="code" class="cur"></pre><div class="out" id="outp">✓ 455 products checked · 46% need restocking · 33% inactive for 181+ days</div></div>
 </div></header>
 
 <section id="about"><div class="wrap"><div class="about">
  <div><h2>About</h2></div>
  <div class="rv">
-  <p>I am <b>Ajith Baskaran</b>, a Bachelor of Engineering graduate from India with a degree in <b>Computer Science and Engineering</b>. As an aspiring Data Analyst, I enjoy both the analysis side (SQL, Python) and the reporting side (Excel, Power BI dashboards) equally.</p>
-  <p>I am passionate about learning new technologies and building projects that solve real-world business problems, from inventory and sales to customer churn and campaign testing.</p>
+  <p>I am <b>Ajith Baskaran</b>, an engineering graduate from India with a degree in <b>Computer Science</b>. I want to work as a Data Analyst. I enjoy finding answers in data with SQL and Python, and showing them in Excel and Power BI dashboards.</p>
+  <p>I like learning new tools and building projects that solve real business problems, such as stock levels, sales, customers leaving and marketing campaigns.</p>
   <div class="facts"><div><b>B.E. CSE</b>Thanthai Periyar Govt. Institute of Technology, Vellore</div><div><b>Data Analyst Intern</b>Strydo Technologies, July 2025</div></div>
  </div></div></div></section>
-<section class="alt" id="tools"><div class="wrap"><span class="eyebrow">My stack</span><h2>Tools I <em>work with</em>.</h2></div>
- <div class="stack" id="stack"></div></section>
-
 
 <section id="journey"><div class="wrap"><span class="eyebrow">My journey</span><h2>From engineering to <em>analytics</em>.</h2><p class="sub"></p><div class="tl" id="tl"></div></div></section>
 
 <section class="alt" id="intern"><div class="wrap"><span class="eyebrow">Experience</span><h2>Data Analyst <em>Internship</em>.</h2><p class="sub">Strydo Technologies · July 2025</p><div class="cards" id="intern-cards"></div></div></section>
 
-<section id="work"><div class="wrap"><span class="eyebrow">Selected work</span><h2>Projects, <em>real questions</em>.</h2><p class="sub">Each project follows the same story: problem, method, insight. Filter by tool.</p>
- <div class="tabs" id="tabs"></div><div class="cards" id="projects"></div></div></section>
+<section id="work"><div class="wrap"><span class="eyebrow">Selected work</span><h2>Projects, <em>real questions</em>.</h2><p class="sub">Each project shows the problem, what I did and what I found. Filter by tool.</p>
+ <div class="tabs" id="tabs"></div><div class="cards" id="projects"></div><div class="more"><button class="btn" id="moreP"></button></div></div></section>
 
-<section class="alt" id="demo"><div class="wrap"><span class="eyebrow">Live demo</span><h2>Don't just read. <em>Run the query.</em></h2><p class="sub">Pick an interview-style business question, run the SQL and see the result.</p>
- <div class="arena"><div class="qs" id="qs"></div><div class="ed"><pre id="sql"></pre><button class="btn p" id="run">▶ Run query</button><div id="res" style="margin-top:18px"></div><p class="note">Sample data for demonstration only.</p></div></div></div></section>
-
-<section id="skills"><div class="wrap"><span class="eyebrow">Skills</span><h2>What I <em>know</em>.</h2><p class="sub">Strongest combination: SQL + Python + Excel + Power BI. Cloud tools are foundational exposure.</p><div class="cards" id="sk"></div>
+<section id="skills"><div class="wrap"><span class="eyebrow">Skills</span><h2>What I <em>know</em>.</h2><p class="sub">My strongest tools are SQL, Python, Excel and Power BI. Cloud tools are basic knowledge so far.</p><div class="cards" id="sk"></div>
  <h3 style="margin:48px 0 18px">My 9-step analytics workflow</h3><div class="flow" id="flow"></div></div></section>
 
-<section class="alt" id="certs"><div class="wrap"><span class="eyebrow">Credentials</span><h2>Certificates &amp; <em>learning</em>.</h2><p class="sub">Click any certificate to open it.</p><div class="certs" id="cert"></div></div></section>
+<section class="alt" id="certs"><div class="wrap"><span class="eyebrow">Credentials</span><h2>Certificates &amp; <em>learning</em>.</h2><p class="sub">Click any certificate to open it.</p><div class="certs" id="cert"></div><div class="more"><button class="btn" id="moreC"></button></div></div></section>
 
-<section id="contact"><div class="wrap"><span class="eyebrow">Contact</span><h2>Let's make data <em>work</em> for you.</h2><p class="sub">Send a message and it opens in your mail app.</p>
- <form id="form"><input name="n" placeholder="Your name" required><input name="e" type="email" placeholder="Your email" required><textarea name="m" rows="5" placeholder="How can I help?" required></textarea><button class="btn p" type="submit">Send message</button></form></div></section>
 <footer>© <span id="yr"></span> Ajith Baskaran. All rights reserved.</footer>
 
 <div id="lb"><button class="lbx" id="lbx" aria-label="Close">×</button><button class="lbn" id="lbp" aria-label="Previous">‹</button><div class="lbc" id="lbc"><img id="lbi" alt=""><p id="lbt"></p></div><button class="lbn" id="lbnx" aria-label="Next">›</button></div>
@@ -175,34 +154,28 @@ const ME={
   <span class="k">SUM</span>(<span class="k">CASE WHEN</span> stock &lt; reorder_level <span class="k">THEN</span> 1 <span class="k">ELSE</span> 0 <span class="k">END</span>) <span class="k">AS</span> below_reorder,
   <span class="k">SUM</span>(<span class="k">CASE WHEN</span> days_inactive &gt; 180 <span class="k">THEN</span> 1 <span class="k">ELSE</span> 0 <span class="k">END</span>) <span class="k">AS</span> inactive
 <span class="k">FROM</span> grocery_inventory;`,
- // [name, logo file in /logos]  -> moves on scroll
- STACK:[["Python","python"],["SQL","sql"],["MySQL","mysql"],["PostgreSQL","postgresql"],["Excel","excel"],["Power BI","powerbi"],["Pandas","pandas"],["NumPy","numpy"],["Matplotlib","matplotlib"],["Seaborn","seaborn"],["Scikit-learn","scikitlearn"],["Jupyter","jupyter"],["Google Colab","googlecolab"],["Git","git"],["GitHub","github"],["VS Code","vscode"],["Azure","azure"],["Databricks","databricks"],["BigQuery","bigquery"]],
  SKILLS:[
-  {t:"Python for Analytics",s:"Programming",logos:["python","pandas","numpy","matplotlib","seaborn"],know:["Data types, loops, functions, lists, dictionaries","Pandas: cleaning, missing values, merge/join, groupby, apply/map","NumPy arrays and statistical calculations","Charts with Matplotlib and Seaborn, web scraping with BeautifulSoup"]},
-  {t:"SQL & Databases",s:"Querying",logos:["sql","mysql","postgresql"],know:["Joins, GROUP BY / HAVING, CASE WHEN, date functions","CTEs, subqueries and window functions (RANK, LAG, LEAD)","Normalization, star schema, primary and foreign keys","Nth highest salary, month-over-month growth, retention"]},
-  {t:"Power BI & DAX",s:"Business Intelligence",logos:["powerbi"],know:["Power Query cleaning and data modelling","DAX: CALCULATE, time intelligence, RANKX, variables","KPI cards, slicers, drill-through, bookmarks, tooltips","RLS, incremental refresh, Import vs DirectQuery concepts"]},
-  {t:"Excel Reporting",s:"Business Reporting",logos:["excel"],know:["Pivot Tables, Pivot Charts and dashboards","SUMIFS, COUNTIFS, IF, lookups","Data cleaning, validation and conditional formatting","Sales and KPI reports"]},
-  {t:"Statistics & Machine Learning",s:"Analytics",logos:["scikitlearn","jupyter"],know:["Descriptive statistics, EDA, hypothesis testing, A/B testing","Linear and logistic regression, decision trees","K-Means, PCA basics, StandardScaler","ROC-AUC, silhouette score, train-test split"]},
-  {t:"Cloud & Data Engineering",s:"Foundational Exposure",logos:["azure","databricks","bigquery"],know:["Azure Data Factory pipelines and incremental loading","Databricks, Delta Lake and medallion architecture","Microsoft Fabric lakehouse and OneLake (DP-600 prep)","Awareness of AWS, Airflow, dbt and PySpark"]},
-  {t:"Developer Tools",s:"Workflow",logos:["git","github","vscode","googlecolab","jupyter"],know:["Git and GitHub: commits, push, pull, README writing","Jupyter Notebook, Google Colab and VS Code","Project documentation with screenshots"]}],
- PATH:[["2023","B.E. Computer Science & Engineering","Thanthai Periyar Government Institute of Technology, Vellore","Started engineering degree. Completed with CGPA 8.34 / 10."],["2024","Programming & Technical Foundation","Self-learning","Programming, databases, analytical thinking and problem-solving fundamentals."],["2025","Data Analytics Learning & Internship","Strydo Technologies · July 2025","Python, SQL, Excel and Power BI in practice. Completed a Data Analyst internship."],["2026","Advanced Analytics & Portfolio","Projects and certifications","Advanced SQL, DAX, statistics, ML basics, ETL, Azure, Databricks and Microsoft Fabric."],["Dec 2026","Job Preparation","Now","Targeting Data Analyst, Product Analyst and Reporting roles. Preparing for interviews and Microsoft DP-600."]],
- INTERN:[["Data Preparation","Collected data and cleaned it with Excel, then transformed it using Python, Pandas and NumPy."],["SQL & Validation","Used SQL for data loading, validation and data-quality checks."],["EDA & KPIs","Explored data for trends and issues, and identified KPIs for reporting."],["Dashboards & Documentation","Supported Power BI dashboard creation and documented the analysis for business reporting."]],
+  {t:"Python for Analytics",s:"Programming",logos:["python","pandas","numpy","matplotlib","seaborn"],know:["Basics: variables, loops, functions, lists and dictionaries","Pandas: clean data, fix missing values, join tables, group and summarise","NumPy: arrays and quick calculations","Charts with Matplotlib and Seaborn; collecting web data with BeautifulSoup"]},
+  {t:"SQL & Databases",s:"Querying",logos:["sql","mysql","postgresql"],know:["Joins, grouping, filtering and CASE WHEN","CTEs, subqueries and window functions (RANK, LAG, LEAD)","Database design: keys, normalisation and star schema","Interview problems: Nth highest salary, month-over-month growth, repeat customers"]},
+  {t:"Power BI & DAX",s:"Business Intelligence",logos:["powerbi"],know:["Power Query: clean and prepare data","Data models and DAX formulas (CALCULATE, time comparisons, ranking)","Dashboards with KPI cards, slicers, drill-through and bookmarks","Also studied: row-level security, scheduled refresh and report speed"]},
+  {t:"Excel Reporting",s:"Business Reporting",logos:["excel"],know:["Pivot Tables, Pivot Charts and dashboards","SUMIFS, COUNTIFS, IF and lookup formulas","Cleaning data, drop-down validation and conditional formatting","Monthly sales and KPI reports"]},
+  {t:"Statistics & Machine Learning",s:"Analytics",logos:["scikitlearn","jupyter"],know:["Averages, spread, hypothesis testing and A/B testing","Exploring data to find trends and unusual values","Linear and logistic regression, decision trees","K-Means grouping, PCA basics and model scores (ROC-AUC)"]},
+  {t:"Cloud & Data Engineering",s:"Foundational Exposure",logos:["azure","databricks","bigquery"],know:["Azure Data Factory: moving data between systems on a schedule","Databricks and Delta Lake basics","Microsoft Fabric basics (preparing for the DP-600 exam)","Awareness of AWS, Airflow, dbt and PySpark"]},
+  {t:"Developer Tools",s:"Workflow",logos:["git","github","vscode","googlecolab","jupyter"],know:["Git and GitHub for saving and sharing projects","Jupyter Notebook, Google Colab and VS Code","Writing clear project notes with screenshots"]}],
+ PATH:[["2023","B.E. Computer Science & Engineering","Thanthai Periyar Government Institute of Technology, Vellore","Started my engineering degree. Finished with a CGPA of 8.34 / 10."],["2024","Programming & Technical Basics","Self-learning","Learned programming, databases and problem-solving basics."],["2025","Data Analytics Learning & Internship","Strydo Technologies · July 2025","Used Python, SQL, Excel and Power BI on real work. Completed a Data Analyst internship."],["2026","Advanced Analytics & Projects","Projects and certificates","Learned advanced SQL, Power BI formulas (DAX), statistics, basic machine learning and cloud tools like Azure, Databricks and Microsoft Fabric."],["Dec 2026","Job Preparation","Now","Looking for Data Analyst, Product Analyst and Reporting roles. Preparing for interviews and the Microsoft DP-600 certificate."]],
+ INTERN:[["Data Preparation","Collected raw data and cleaned it in Excel, then prepared it for analysis using Python (Pandas and NumPy)."],["SQL & Data Checks","Used SQL to load data and check that it was correct and complete."],["Patterns & Key Numbers","Explored the data to find trends and problems, and chose the key numbers (KPIs) to report."],["Dashboards & Notes","Helped build Power BI dashboards and wrote simple notes explaining the analysis."]],
  CATS:["All","Power BI","SQL","Python","Machine Learning"],
  // r = GitHub repo name under github.com/ajith-data
  PROJECTS:[
-  {t:"Olist E-commerce Data Analysis",img:"images/olist_dashboard.PNG",c:["SQL","Power BI"],d:"Sales, customers, products, sellers, delivery and review analysis across multiple raw CSV datasets. Investigates questions such as an 8% overnight GMV drop: real business performance or a data issue?",tags:["SQL","Power BI","DAX","Data Cleaning"],k:[["3","Dashboard pages"],["8%","GMV drop investigated"]]},
-  {t:"Telco Customer Churn Analysis",img:"images/dashboard_1.PNG",c:["Python","SQL","Machine Learning"],d:"Exploratory analysis and a classification model to identify customers likely to leave, supporting targeted retention campaigns.",tags:["Python","SQL","EDA","Machine Learning"],k:[["7,043","Records"],["0.8428","ROC-AUC"]],r:"Telco_Churn_Analysis"},
-  {t:"Grocery Inventory Management",img:"images/Overview.png",c:["Power BI"],d:"Four-page dashboard for stock monitoring, reorder-level analysis and inactive-product tracking.",tags:["Power BI","DAX","Data Cleaning","Inventory Analytics"],k:[["455","Products"],["46%","Below reorder level"],["33%","Inactive 181+ days"]],r:"Grocery-Inventory-Management-PowerBI"},
-  {t:"Uber Ride Data Analysis",img:"images/Uber_Dashboard.png",c:["Python"],d:"Trip purposes, distances and time-based patterns across 6,000+ rides, including treatment of 653 missing purpose values.",tags:["Python","Pandas","EDA","Data Visualisation"],k:[["6,000+","Rides"],["653","Nulls handled"]],r:"Uber-Ride-Data-Analysis"},
-  {t:"Mall Customer Segmentation",img:"images/Mall_customer_image.png",c:["Python","Machine Learning"],d:"K-Means clustering of 200 customers into five segments, using the elbow method and silhouette score.",tags:["Python","Scikit-learn","K-Means"],k:[["200","Customers"],["5","Segments"]],r:"Customer_Segmentation"},
-  {t:"India Weather Forecast",img:"images/Weather_Forecast_Output.png",c:["Power BI"],d:"State-wise temperature, rainfall and weather-condition analysis with map visuals and forecast reporting.",tags:["Power BI","Maps","Data Visualisation"],k:[["State-wise","Comparison"],["Map","Visuals"]],r:"Weather_Forecast"}],
- QUERIES:[
-  {n:"Inventory Below Reorder Level",sql:"SELECT category, COUNT(*) AS low_stock_items\nFROM grocery_inventory\nWHERE stock < reorder_level\nGROUP BY category\nORDER BY low_stock_items DESC;",rows:[["Dairy",41],["Snacks",36],["Beverages",29],["Grains",22]],u:" items"},
-  {n:"Month-over-Month Growth (LAG)",sql:"WITH m AS (\n SELECT month, SUM(sales) AS rev FROM orders GROUP BY month)\nSELECT month, rev,\n ROUND((rev - LAG(rev) OVER (ORDER BY month))\n  / LAG(rev) OVER (ORDER BY month) * 100,1) AS growth_pct\nFROM m;",rows:[["Feb",12.5],["Mar",23.3],["Apr",8.1],["May",-4.2]],u:"%"},
-  {n:"Nth Highest Salary (DENSE_RANK)",sql:"SELECT name, salary FROM (\n SELECT name, salary,\n  DENSE_RANK() OVER (ORDER BY salary DESC) AS rnk\n FROM employees) t\nWHERE rnk = 3;",rows:[["Priya",92],["Ravi",92],["Arun",78]],u:"K"}],
- FLOW:[["Understand the Problem","Requirements, KPIs and goals"],["Collect Data","SQL, Excel, APIs, CSV"],["Clean & Transform","Python, Pandas, Power Query"],["Model the Data","Fact and dimension tables"],["Explore (EDA)","Trends, patterns and outliers"],["Calculate","SQL, Python, DAX, A/B tests"],["Visualise","Power BI and Excel dashboards"],["Recommend","Insights that support decisions"],["Deploy & Maintain","Refresh, security, performance"]],
+  {t:"Grocery Inventory Management",img:"images/Overview.png",c:["Power BI"],d:"A four-page Power BI dashboard that shows which products are running low, which are not selling, and what needs restocking.",tags:["Power BI","DAX","Data Cleaning"],k:[["455","Products"],["46%","Need restocking"],["33%","Inactive 181+ days"]],r:"Grocery-Inventory-Management-PowerBI"},
+  {t:"Olist E-commerce Data Analysis",img:"images/olist_dashboard.PNG",c:["SQL","Power BI"],d:"Cleaned and combined several raw data files from a Brazilian online store, then studied sales, customers, products, sellers, delivery and reviews. It also asks: why did sales drop 8% overnight, and was it a real change or a data problem?",tags:["SQL","Power BI","Data Cleaning"],k:[["3","Dashboard pages"],["8%","Sales drop studied"]],r:"Brazilian-Ecommerce-ETL-Project"},
+  {t:"Telco Customer Churn Analysis",img:"images/dashboard_1.PNG",c:["Python","SQL","Machine Learning"],d:"Studied customer data from a phone company to see why customers leave, and built a model that predicts who may leave next, so the company can try to keep them.",tags:["Python","SQL","Machine Learning"],k:[["7,043","Customers"],["0.8428","Model score (ROC-AUC)"]],r:"Telco_Churn_Analysis"},
+  {t:"Uber Ride Data Analysis",img:"images/Uber_Dashboard.png",c:["Python"],d:"Looked at about 6,000 Uber trips to see why people ride, how far they travel and when. Also fixed 653 missing trip reasons in the data.",tags:["Python","Pandas","Charts"],k:[["6,000+","Rides"],["653","Missing values fixed"]],r:"Uber-Ride-Data-Analysis"},
+  {t:"Mall Customer Segmentation",img:"images/Mall_customer_image.png",c:["Python","Machine Learning"],d:"Sorted 200 mall customers into five groups by income and spending, so shops can offer each group the right deals.",tags:["Python","Scikit-learn","K-Means"],k:[["200","Customers"],["5","Groups"]],r:"Customer_Segmentation"},
+  {t:"India Weather Forecast",img:"images/Weather_Forecast_Output.png",c:["Power BI"],d:"Compares temperature, rainfall and weather across Indian states, with a map and forecast view.",tags:["Power BI","Maps","Charts"],k:[["State-wise","Comparison"],["Map","Visuals"]],r:"Weather_Forecast"}],
+ FLOW:[["Understand the Problem","What does the business need?"],["Collect Data","SQL, Excel, APIs, CSV files"],["Clean & Prepare","Python, Pandas, Power Query"],["Organise the Data","Link tables together"],["Explore the Data","Find trends, patterns and odd values"],["Calculate","SQL, Python, DAX, A/B tests"],["Show the Results","Power BI and Excel dashboards"],["Recommend","Suggest what to do next"],["Share & Maintain","Refresh, security and speed"]],
  // url = where the card opens when clicked. REPLACE each with your own certificate / credential link.
- CERTS:[["Excel","Great Learning","https://drive.google.com/file/d/1Y8gEEJglZHasNLYxKbxt4gBn66hydf69/view?usp=sharing"],["Power BI","Simplilearn","https://drive.google.com/file/d/11z1zrO_lDog5lJKsmByFX3h0twnIqf1g/view?usp=sharing"],["MySQL Data Analysis","LinkedIn Learning","https://drive.google.com/file/d/1qcAjpNhnBO5NLeVe5KcKJLPDYH4wqcJh/view?usp=sharing"],["SQL (Intermediate)","HackerRank","https://www.hackerrank.com/certificates/1501e41c3fdd"],["GenAI Data Analytics Simulation","Forage · Jan 2026","https://drive.google.com/file/d/14iSqoIaGuor-dAS2MMNNehYp4u-Ob-YU/view?usp=sharing"],["Google Data Analytics / BigQuery","Ingage","https://drive.google.com/file/d/1TRSBwUefPqimA82hcVs-C7ASd3EGP_Yp/view?usp=sharing"],["Data Analyst Bootcamp","Udemy · 365 Careers","https://drive.google.com/file/d/17-4R504vGb8tLe6BUHpxthN49YoQtuSQ/view?usp=sharing"],["HCLTech Young Turks 2026","Certificate of Merit","https://drive.google.com/file/d/1P1oZhp9K2LfQ-qaPw5uqFSKGBxkY2dtj/view?usp=sharing"],["Microsoft Fabric DP-600","In Preparation","https://learn.microsoft.com/credentials/certifications/fabric-analytics-engineer-associate/"]],
+ CERTS:[["Data Analyst Bootcamp","Udemy · 365 Careers","https://drive.google.com/file/d/17-4R504vGb8tLe6BUHpxthN49YoQtuSQ/view?usp=sharing"],["MySQL Data Analysis","LinkedIn Learning","https://drive.google.com/file/d/1qcAjpNhnBO5NLeVe5KcKJLPDYH4wqcJh/view?usp=sharing"],["SQL (Intermediate)","HackerRank","https://www.hackerrank.com/certificates/1501e41c3fdd"],["Excel","Great Learning","https://drive.google.com/file/d/1Y8gEEJglZHasNLYxKbxt4gBn66hydf69/view?usp=sharing"],["Power BI","Simplilearn","https://drive.google.com/file/d/11z1zrO_lDog5lJKsmByFX3h0twnIqf1g/view?usp=sharing"],["GenAI Data Analytics Simulation","Forage · Jan 2026","https://drive.google.com/file/d/14iSqoIaGuor-dAS2MMNNehYp4u-Ob-YU/view?usp=sharing"],["Google Data Analytics / BigQuery","Ingage","https://drive.google.com/file/d/1TRSBwUefPqimA82hcVs-C7ASd3EGP_Yp/view?usp=sharing"],["HCLTech Young Turks 2026","Certificate of Merit","https://drive.google.com/file/d/1P1oZhp9K2LfQ-qaPw5uqFSKGBxkY2dtj/view?usp=sharing"],["Microsoft Fabric DP-600","In Preparation","https://learn.microsoft.com/credentials/certifications/fabric-analytics-engineer-associate/"]],
 };
 /* ============ ENGINE ============ */
 const $=s=>document.querySelector(s),h=(e,t)=>e.innerHTML=t,DV="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/",IC="https://api.iconify.design/",
@@ -218,26 +191,18 @@ $("#n-mail").href="mailto:"+ME.email;$("#n-gh").href=ME.github;$("#n-in").href=M
 let dark=false;try{dark=localStorage.getItem("mode")=="dark"}catch(e){}
 const setMode=d=>{dark=d;document.documentElement.dataset.theme=d?"dark":"light";try{localStorage.setItem("mode",d?"dark":"light")}catch(e){}};
 setMode(dark);$("#mode").onclick=()=>setMode(!dark);
-/* scroll-moving stack: rows go left/right, every logo bobs up/down */
-const rows=[[],[],[]];ME.STACK.forEach((s,i)=>rows[i%3].push(s));
-h($("#stack"),rows.map(r=>`<div class="srow">${r.map(s=>`<div class="tool">${IMG(s[1],s[0]+" logo")}${s[0]}</div>`).join("")}</div>`).join(""));
-const sRows=[...document.querySelectorAll(".srow")],st=$("#stack"),reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;let tick=0;
-function move(){tick=0;if(reduce)return;const b=st.getBoundingClientRect(),p=(b.top+b.height/2-innerHeight/2)/innerHeight;
- sRows.forEach((row,ri)=>{const dir=ri%2?1:-1;row.style.transform=`translateX(${dir*p*(220-ri*30)}px)`;
-  [...row.children].forEach((c,ci)=>c.style.transform=`translateY(${Math.sin(p*6+ci*1.1+ri)*18}px) rotate(${Math.sin(p*4+ci)*3}deg)`)})}
-addEventListener("scroll",()=>{tick||(tick=requestAnimationFrame(move))},{passive:true});addEventListener("resize",move);move();
 /* content */
 h($("#tl"),ME.PATH.map(p=>`<div class="rv"><small>${p[0]}</small><h4>${p[1]}</h4><b style="color:var(--mut);font-weight:500">${p[2]}</b><p>${p[3]}</p></div>`).join(""));
 h($("#intern-cards"),ME.INTERN.map((c,i)=>`<div class="card rv"><span class="eyebrow" style="margin:0">0${i+1}</span><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join(""));
 h($("#tabs"),ME.CATS.map((c,i)=>`<button class="${i?"":"on"}" data-c="${c}">${c}</button>`).join(""));
-const draw=c=>h($("#projects"),ME.PROJECTS.filter(p=>c=="All"||p.c.includes(c)).map(p=>`<article class="card rv in"><div class="shot"><img src="${p.img}" data-f="${p.img}" alt="${p.t} dashboard" onerror="ph(this)"><span class="zoom">⤢ Click to enlarge</span></div><span class="eyebrow" style="margin:0">${p.c.join(" · ")}</span><h3>${p.t}</h3><p>${p.d}</p><div class="kpi">${p.k.map(k=>`<div>${k[0]}<small>${k[1]}</small></div>`).join("")}</div><div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join("")}</div>${p.r?`<a class="lnk" href="${ME.github}/${p.r}" target="_blank" rel="noopener">View on GitHub →</a>`:`<span class="lnk soon">Case study coming soon</span>`}</article>`).join(""));
+let allP=false,catP="All";
+const draw=c=>{catP=c;const L=ME.PROJECTS.filter(p=>c=="All"||p.c.includes(c)),S=allP?L:L.slice(0,3);h($("#projects"),S.map(p=>`<article class="card rv in"><div class="shot"><img src="${p.img}" data-f="${p.img}" alt="${p.t} dashboard" onerror="ph(this)"><span class="zoom">⤢ Click to enlarge</span></div><span class="eyebrow" style="margin:0">${p.c.join(" · ")}</span><h3>${p.t}</h3><p>${p.d}</p><div class="kpi">${p.k.map(k=>`<div>${k[0]}<small>${k[1]}</small></div>`).join("")}</div><div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join("")}</div>${p.r?`<a class="lnk" href="${ME.github}/${p.r}" target="_blank" rel="noopener">View on GitHub →</a>`:`<span class="lnk soon">Case study coming soon</span>`}</article>`).join(""));const b=$("#moreP");b.style.display=L.length>3?"":"none";b.textContent=allP?"Show fewer projects ↑":"More projects ↓"};
+$("#moreP").onclick=()=>{allP=!allP;draw(catP);if(!allP)$("#work").scrollIntoView()};
 draw("All");$("#tabs").onclick=e=>{if(e.target.dataset.c){document.querySelectorAll("#tabs button").forEach(x=>x.classList.remove("on"));e.target.classList.add("on");draw(e.target.dataset.c)}};
-let cur=0;const showQ=i=>{cur=i;h($("#qs"),ME.QUERIES.map((q,j)=>`<button class="${j==i?"on":""}" data-i="${j}">${j+1}. ${q.n}</button>`).join(""));$("#sql").textContent=ME.QUERIES[i].sql;h($("#res"),"")};
-showQ(0);$("#qs").onclick=e=>e.target.dataset.i&&showQ(+e.target.dataset.i);
-$("#run").onclick=()=>{const q=ME.QUERIES[cur],m=Math.max(...q.rows.map(r=>Math.abs(r[1])));h($("#res"),"<b style='color:var(--ok)'>✓ "+q.rows.length+" rows returned</b>"+q.rows.map(r=>`<div class="row"><span>${r[0]}</span><div class="bg"><i data-w="${Math.abs(r[1])/m*100}"></i></div><b>${r[1]}${q.u}</b></div>`).join(""));setTimeout(()=>document.querySelectorAll(".bg i").forEach(i=>i.style.width=i.dataset.w+"%"),30)};
 h($("#sk"),ME.SKILLS.map(s=>`<div class="card sc rv"><div class="lg">${s.logos.map(l=>IMG(l,l)).join("")}</div><small>${s.s}</small><h3>${s.t}</h3><ul>${s.know.map(k=>`<li>${k}</li>`).join("")}</ul></div>`).join(""));
 h($("#flow"),ME.FLOW.map(f=>`<div class="rv"><b>${f[0]}</b><span>${f[1]}</span></div>`).join(""));
-h($("#cert"),ME.CERTS.map(c=>`<a class="cert rv" href="${c[2]}" target="_blank" rel="noopener"><b>✓</b><div>${c[0]}<small>${c[1]}</small></div></a>`).join(""));
+let allC=false;const drawC=()=>{h($("#cert"),(allC?ME.CERTS:ME.CERTS.slice(0,3)).map(c=>`<a class="cert rv in" href="${c[2]}" target="_blank" rel="noopener"><b>✓</b><div>${c[0]}<small>${c[1]}</small></div></a>`).join(""));$("#moreC").textContent=allC?"Show fewer certificates ↑":"More certificates ↓"};
+drawC();$("#moreC").onclick=()=>{allC=!allC;drawC();if(!allC)$("#certs").scrollIntoView()};
 /* dashboard image: placeholder if file missing, lightbox if present */
 function ph(i){const s=i.parentElement;s.classList.add("empty");s.innerHTML='<div><svg viewBox="0 0 120 60" width="110"><rect x="8" y="32" width="14" height="22" rx="3" style="fill:var(--ac)" opacity=".35"/><rect x="30" y="20" width="14" height="34" rx="3" style="fill:var(--ac)" opacity=".55"/><rect x="52" y="26" width="14" height="28" rx="3" style="fill:var(--ac2)" opacity=".55"/><rect x="74" y="10" width="14" height="44" rx="3" style="fill:var(--ac)" opacity=".8"/><rect x="96" y="22" width="14" height="32" rx="3" style="fill:var(--ac2)" opacity=".7"/></svg><br>Add your dashboard image<code>'+i.dataset.f+'</code></div>'}
 let lbList=[],lbi=0;const lbShow=i=>{lbi=(i+lbList.length)%lbList.length;const s=lbList[lbi];$("#lbi").src=s.src;$("#lbt").textContent=s.alt+"  ("+(lbi+1)+"/"+lbList.length+")";$("#lbc").classList.remove("z");$("#lb").classList.add("show")};
@@ -253,7 +218,6 @@ document.querySelectorAll(".rv").forEach(e=>io.observe(e));
 const secs=[...document.querySelectorAll("#menu a")].map(a=>[a,$(a.getAttribute("href"))]);
 addEventListener("scroll",()=>{$("#prog").style.width=scrollY/(document.body.scrollHeight-innerHeight)*100+"%";let on=null;secs.forEach(([a,s])=>{if(s.getBoundingClientRect().top<innerHeight*.4)on=a});secs.forEach(([a])=>a.classList.toggle("on",a===on))},{passive:true});
 $("#burger").onclick=e=>{e.stopPropagation();$("#menu").classList.toggle("open")};$("#menu").onclick=()=>$("#menu").classList.remove("open");document.addEventListener("click",e=>{if(!e.target.closest("#dock"))$("#menu").classList.remove("open")});
-$("#form").onsubmit=e=>{e.preventDefault();const f=e.target;location.href=`mailto:${ME.email}?subject=${encodeURIComponent("Portfolio enquiry from "+f.n.value)}&body=${encodeURIComponent(f.m.value+"\n\n"+f.n.value+" ("+f.e.value+")")}`};
 </script>
 </body>
 </html>
